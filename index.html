@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>✨ Will u be my friend? · Slippery NO ✨</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #1a1e2f 0%, #2a1e3c 100%);
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* floating animated hearts background */
+    .floating-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0.2;
+      animation: floatHeart 12s infinite linear;
+      color: #ff99cc;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.4;
+      }
+      80% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* main card */
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(20, 22, 45, 0.75);
+      backdrop-filter: blur(16px);
+      border-radius: 3rem;
+      padding: 2rem 2rem 3rem;
+      max-width: 650px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 30px 45px -20px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 220, 150, 0.2);
+      border: 1px solid rgba(255, 200, 170, 0.3);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, #FFDEE9, #FFB5A7, #F9C7C2);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .sub {
+      font-size: 1.1rem;
+      color: #cdc7e5;
+      margin-bottom: 2rem;
+      font-weight: 400;
+      border-bottom: 1px dashed rgba(255,200,150,0.4);
+      display: inline-block;
+      padding-bottom: 0.4rem;
+    }
+
+    /* button arena */
+    .button-zone {
+      position: relative;
+      min-height: 180px;
+      margin: 2rem 0 1.8rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .friend-btn {
+      font-size: 1.5rem;
+      font-weight: 800;
+      padding: 0.9rem 2rem;
+      border: none;
+      border-radius: 80px;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.2, 0.64, 1), background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3);
+      letter-spacing: 1px;
+      display: inline-block;
+    }
+
+    .yes-btn {
+      background: linear-gradient(105deg, #6ee7b7, #3b82f6);
+      color: white;
+      border: 1px solid rgba(255,255,200,0.5);
+      transform: scale(1);
+      transform-origin: center;
+      box-shadow: 0 12px 25px -8px #3b82f680;
+      transition: transform 0.2s ease;
+    }
+
+    .yes-btn:hover {
+      background: linear-gradient(105deg, #5adba7, #2563eb);
+      box-shadow: 0 18px 30px -8px #3b82f6;
+    }
+
+    .no-btn {
+      background: linear-gradient(105deg, #f87171, #dc2626);
+      color: #fff0e0;
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.2, 1.1, 0.8, 1), background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 18px rgba(220, 38, 38, 0.4);
+      z-index: 20;
+    }
+
+    /* disabled state after YES is clicked */
+    .no-btn.disabled-no {
+      opacity: 0.5;
+      filter: grayscale(0.3);
+      cursor: default;
+      pointer-events: none;
+      background: #6b4c4c;
+      transform: scale(0.95) !important;
+    }
+
+    .message-area {
+      margin-top: 2rem;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 60px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #ffe3c9;
+      backdrop-filter: blur(4px);
+      display: inline-block;
+      max-width: 90%;
+    }
+
+    .counter-info {
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      color: #bea7e5;
+      background: rgba(0,0,0,0.3);
+      border-radius: 40px;
+      padding: 5px 14px;
+      display: inline-block;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      font-size: 0.7rem;
+      opacity: 0.6;
+      color: #bbaade;
+    }
+
+    @media (max-width: 550px) {
+      .card {
+        padding: 1.5rem;
+      }
+      .friend-btn {
+        font-size: 1.2rem;
+        padding: 0.7rem 1.4rem;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      .button-zone {
+        gap: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-bg" id="floatingHearts"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="card">
+    <h1>🌸 Will u be my friend? 🌸</h1>
+    <div class="sub">✨ the NO button runs away · YES grows stronger ✨</div>
+
+    <div class="button-zone" id="buttonContainer">
+      <button class="friend-btn yes-btn" id="yesButton">💖 YES 💖</button>
+      <button class="friend-btn no-btn" id="noButton">🚫 NO 🚫</button>
+    </div>
+
+    <div class="message-area" id="dynamicMessage">
+      💭 Try to catch the NO button... it's slippery!
+    </div>
+    <div class="counter-info" id="counterDisplay"></div>
+    <footer>💫 hover or click NO → it jumps away · each NO makes YES bigger 💫</footer>
+  </div>
+
+  <script>
+    (function() {
+      const yesBtn = document.getElementById('yesButton');
+      const noBtn = document.getElementById('noButton');
+      const msgDiv = document.getElementById('dynamicMessage');
+      const counterSpan = document.getElementById('counterDisplay');
+
+      let noClickCount = 0;
+      let yesScale = 1;
+      let friendshipAccepted = false;
+
+      // update YES button size
+      function updateYesScale() {
+        if (friendshipAccepted) return;
+        let clamped = Math.min(yesScale, 3.6);
+        yesBtn.style.transform = `scale(${clamped})`;
+        yesBtn.style.transition = 'transform 0.2s cubic-bezier(0.34, 1.2, 0.64, 1)';
+        if (clamped > 1.6) {
+          yesBtn.style.boxShadow = '0 0 22px rgba(110,231,183,0.9)';
+        } else {
+          yesBtn.style.boxShadow = '0 12px 25px -8px #3b82f680';
+        }
+      }
+
+      // get safe random position for NO button inside buttonContainer
+      function moveNoRandomly() {
+        if (friendshipAccepted) return;
+        const container = document.getElementById('buttonContainer');
+        if (!container || !noBtn) return;
+        
+        const containerRect = container.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
+        
+        // boundaries: keep button fully visible inside container (with some margin)
+        const margin = 10;
+        const maxX = containerRect.width - btnRect.width - margin;
+        const maxY = containerRect.height - btnRect.height - margin;
+        const minX = margin;
+        const minY = margin;
+        
+        if (maxX <= 0 || maxY <= 0) return;
+        
+        let randomX = Math.random() * maxX;
+        let randomY = Math.random() * maxY;
+        
+        // clamp
+        randomX = Math.min(maxX, Math.max(minX, randomX));
+        randomY = Math.min(maxY, Math.max(minY, randomY));
+        
+        // use absolute positioning inside relative container
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = `${randomX}px`;
+        noBtn.style.top = `${randomY}px`;
+        noBtn.style.transform = 'translate(0, 0)';
+        noBtn.style.transition = 'left 0.2s ease, top 0.2s ease';
+      }
+
+      // reset position relative on container when needed (initial)
+      function initNoPosition() {
+        if (!noBtn) return;
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = 'auto';
+        noBtn.style.top = 'auto';
+        // place it initially at a natural spot (right side)
+        const container = document.getElementById('buttonContainer');
+        if (container) {
+          const containerRect = container.getBoundingClientRect();
+          const defaultLeft = containerRect.width - 120;
+          noBtn.style.left = `${Math.max(20, defaultLeft)}px`;
+          noBtn.style.top = '20px';
+        }
+      }
+
+      // handle NO click: increase YES, update counter, move button
+      function onNoClick() {
+        if (friendshipAccepted) return;
+        
+        noClickCount++;
+        yesScale += 0.27;
+        if (yesScale > 3.6) yesScale = 3.6;
+        updateYesScale();
+        
+        counterSpan.innerHTML = `🚫 NO clicked: ${noClickCount} ${noClickCount === 1 ? 'time' : 'times'} · YES scale: ${yesScale.toFixed(1)}x`;
+        
+        // message variety
+        if (noClickCount === 1) {
+          msgDiv.innerHTML = "😄 The NO button jumps away now! Keep trying...";
+        } else if (noClickCount === 3) {
+          msgDiv.innerHTML = "🌀 You're persistent! But NO is even faster!";
+        } else if (noClickCount === 7) {
+          msgDiv.innerHTML = "💪 Look how big YES is getting! Just click YES already~ 💪";
+        } else {
+          msgDiv.innerHTML = "🏃‍♂️ NO is running! Chase it if you dare! 🏃‍♀️";
+        }
+        
+        // move the button after click to make it extra tricky
+        moveNoRandomly();
+      }
+      
+      // on hover (mouse enters) → move button
+      function onNoMouseEnter() {
+        if (friendshipAccepted) return;
+        moveNoRandomly();
+        // optional quick message
+        if (Math.random() > 0.7) {
+          msgDiv.innerHTML = "✨ Missed me! Try again ✨";
+          setTimeout(() => {
+            if (!friendshipAccepted && msgDiv.innerHTML.includes("Missed me")) {
+              msgDiv.innerHTML = "💭 Keep chasing or click YES!";
+            }
+          }, 1000);
+        }
+      }
+      
+      // YES button: accept friendship, celebrate
+      function onYesClick() {
+        if (friendshipAccepted) return;
+        friendshipAccepted = true;
+        
+        // disable NO button permanently
+        noBtn.style.pointerEvents = 'none';
+        noBtn.classList.add('disabled-no');
+        noBtn.innerText = "💞 FRIEND 💞";
+        
+        // final big YES
+        yesScale = Math.max(yesScale, 2.2);
+        updateYesScale();
+        yesBtn.style.transform = `scale(${yesScale})`;
+        yesBtn.style.background = "linear-gradient(105deg, #ffb347, #ff6b4a)";
+        yesBtn.innerText = "💞 BEST FRIENDS 💞";
+        
+        msgDiv.innerHTML = "🎉💖 YAY! We are friends forever! Best decision ever! 💖🎉";
+        counterSpan.innerHTML = "🌈 FRIENDSHIP UNLOCKED! Share this page! 🌈";
+        
+        triggerEpicConfetti();
+      }
+      
+      // ----- CONFETTI EFFECTS -----
+      function triggerPartyConfetti(duration = 500) {
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        let particles = [];
+        const colors = ['#FFD966', '#FFB347', '#FF6F61', '#D4AF37', '#F4A261', '#E9C46A', '#FF99CC', '#6EE7B7'];
+        const PARTICLE_COUNT = 140;
+        
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            size: Math.random() * 6 + 3,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            speedY: Math.random() * 7 + 4,
+            speedX: (Math.random() - 0.5) * 3,
+            rotation: Math.random() * 360,
+            spin: (Math.random() - 0.5) * 6
+          });
+        }
+        
+        let animating = true;
+        let frameId;
+        function draw() {
+          if (!animating) return;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let active = false;
+          for (let p of particles) {
+            p.y += p.speedY;
+            p.x += p.speedX;
+            p.rotation += p.spin;
+            if (p.y < canvas.height + 50) active = true;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation * Math.PI / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+            ctx.restore();
+          }
+          if (active) {
+            frameId = requestAnimationFrame(draw);
+          } else {
+            cancelAnimationFrame(frameId);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        draw();
+        setTimeout(() => { animating = false; if(frameId) cancelAnimationFrame(frameId); ctx.clearRect(0,0,canvas.width,canvas.height); }, duration);
+      }
+      
+      function triggerEpicConfetti() {
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particles = [];
+        const colors = ['#FFD700', '#FF6B6B', '#4ECDC4', '#FFB347', '#F9C7C2', '#C084FC', '#6EE7B7'];
+        for (let i = 0; i < 320; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            size: Math.random() * 7 + 3,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            speedY: Math.random() * 9 + 5,
+            speedX: (Math.random() - 0.5) * 4,
+            rotation: Math.random() * 360,
+            spin: (Math.random() - 0.5) * 8
+          });
+        }
+        let activeAnim = true;
+        let req;
+        function drawEpic() {
+          if (!activeAnim) return;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let any = false;
+          for (let p of particles) {
+            p.y += p.speedY;
+            p.x += p.speedX;
+            p.rotation += p.spin;
+            if (p.y < canvas.height + 60) any = true;
+            ctx.fillStyle = p.color;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation * Math.PI / 180);
+            ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+            ctx.restore();
+          }
+          if (any) req = requestAnimationFrame(drawEpic);
+          else ctx.clearRect(0,0,canvas.width,canvas.height);
+        }
+        drawEpic();
+        setTimeout(() => { activeAnim = false; if(req) cancelAnimationFrame(req); ctx.clearRect(0,0,canvas.width,canvas.height); }, 4200);
+      }
+      
+      // floating hearts background
+      function createFloatingHearts() {
+        const container = document.getElementById('floatingHearts');
+        for (let i = 0; i < 45; i++) {
+          const heart = document.createElement('div');
+          heart.classList.add('heart');
+          heart.innerHTML = ['❤️', '💖', '💗', '💓', '🌸', '✨', '💕', '🌷'][Math.floor(Math.random() * 8)];
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.animationDuration = 8 + Math.random() * 14 + 's';
+          heart.style.animationDelay = Math.random() * 15 + 's';
+          heart.style.fontSize = 1 + Math.random() * 2 + 'rem';
+          heart.style.opacity = 0.2 + Math.random() * 0.3;
+          container.appendChild(heart);
+        }
+      }
+      
+      // set up container relative positioning for absolute child
+      function setupContainer() {
+        const container = document.getElementById('buttonContainer');
+        if (container) {
+          container.style.position = 'relative';
+          container.style.minHeight = '180px';
+        }
+        initNoPosition();
+        // ensure initial position
+        setTimeout(() => {
+          if (!friendshipAccepted) moveNoRandomly();
+        }, 100);
+      }
+      
+      // attach event listeners
+      function bindEvents() {
+        noBtn.addEventListener('click', onNoClick);
+        noBtn.addEventListener('mouseenter', onNoMouseEnter);
+        yesBtn.addEventListener('click', onYesClick);
+      }
+      
+      function init() {
+        createFloatingHearts();
+        setupContainer();
+        bindEvents();
+        updateYesScale();
+        counterSpan.innerHTML = "0 NO clicks · YES grows stronger";
+        msgDiv.innerHTML = "💖 Try to click NO — it will jump away! Click YES to become friends instantly 💖";
+      }
+      
+      init();
+    })();
+  </script>
+</body>
+</html>
